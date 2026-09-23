@@ -1,5 +1,6 @@
 import express from 'express';
 import { pathToFileURL } from 'node:url';
+import { conversationsRouter } from './routes/conversations.js';
 import { webhookRouter } from './routes/webhook.js';
 
 // Opens the SQLite file and applies `schema.sql`.
@@ -15,6 +16,7 @@ export function createApp() {
   });
 
   app.use('/api/webhook', webhookRouter);
+  app.use('/api/conversations', conversationsRouter);
 
   return app;
 }
