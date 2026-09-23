@@ -1,0 +1,18 @@
+{
+  "version": "2026-09-19.1",
+  "_note": "Illustrative routing for an engineering exercise. Not clinical guidance.",
+  "age_overrides": { "child": "Paediatrics" },
+  "rules": [
+    { "any": ["chest_pain", "palpitations"], "department": "Cardiology" },
+    { "any": ["cough", "breathlessness"], "department": "Pulmonology" },
+    { "any": ["rash", "itching", "skin_lesion"], "department": "Dermatology" },
+    { "any": ["joint_pain", "back_pain"], "department": "Orthopaedics" },
+    { "any": ["abdominal_pain", "severe_abdominal_pain"], "department": "Gastroenterology" },
+    { "any": ["vomiting", "diarrhoea"], "department": "General Medicine" },
+    { "any": ["urinary_symptoms"], "department": "Urology" },
+    { "any": ["ear_nose_throat"], "department": "ENT" },
+    { "any": ["pregnancy"], "department": "Obstetrics" },
+    { "any": ["headache", "sudden_headache", "fever", "unwell"], "department": "General Medicine" }
+  ],
+  "fallback": "General Medicine"
+}

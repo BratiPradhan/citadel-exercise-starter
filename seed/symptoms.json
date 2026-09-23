@@ -1,0 +1,33 @@
+{
+  "version": "2026-09-19.1",
+  "_note": "Negation words and synonyms are matched as whole words, never as substrings. 'blood' alone is deliberately not a synonym for bleeding, because it appears in 'blood pressure' and 'blood sugar'.",
+  "negation_words": ["no", "not", "without", "denies", "never", "nahi", "नहीं", "না"],
+  "tags": {
+    "chest_pain": ["chest pain", "pain in chest", "chest hurts", "tightness in chest", "seene mein dard", "सीने में दर्द", "বুকে ব্যথা"],
+    "radiating_pain_arm_jaw": ["pain going to my arm", "pain in my jaw", "pain spreading to shoulder"],
+    "palpitations": ["palpitations", "heart racing", "heart beating fast", "dhadkan tez"],
+    "sweating": ["sweating", "sweaty", "perspiring", "cold sweat", "pasina"],
+    "breathlessness": ["breathless", "short of breath", "shortness of breath", "cannot breathe", "can't breathe", "difficulty breathing", "saans phool", "saans lene mein takleef"],
+    "cough": ["cough", "coughing", "khaansi", "खांसी", "কাশি"],
+    "face_droop": ["face drooping", "face is drooping", "one side of face", "mouth is crooked"],
+    "arm_weakness": ["arm weakness", "arm has gone numb", "arm is numb", "cannot lift my arm", "hand has no strength"],
+    "slurred_speech": ["slurred speech", "speech is slurred", "cannot speak properly", "words are not coming out"],
+    "sudden_headache": ["sudden headache", "worst headache", "headache came all at once", "severe headache"],
+    "headache": ["headache", "head pain", "sar dard", "सिरदर्द", "মাথা ব্যথা"],
+    "fever": ["fever", "high temperature", "running a temperature", "bukhar", "बुखार", "জ্বর"],
+    "rash": ["rash", "red spots", "skin allergy", "hives"],
+    "itching": ["itching", "itchy skin", "itchy", "khujli"],
+    "skin_lesion": ["skin lesion", "boil", "ulcer on skin", "wound not healing"],
+    "joint_pain": ["joint pain", "knee pain", "shoulder pain", "swollen joint", "jodon mein dard"],
+    "back_pain": ["back pain", "backache", "lower back pain", "kamar dard"],
+    "abdominal_pain": ["abdominal pain", "stomach pain", "stomach ache", "pain in my stomach", "pet dard", "পেটে ব্যথা"],
+    "severe_abdominal_pain": ["severe stomach pain", "unbearable stomach pain", "very bad pain in stomach"],
+    "vomiting": ["vomiting", "throwing up", "ulti"],
+    "diarrhoea": ["diarrhoea", "diarrhea", "loose motions"],
+    "pregnancy": ["pregnant", "pregnancy", "months pregnant", "expecting"],
+    "bleeding": ["bleeding", "bleed", "blood loss", "losing blood"],
+    "urinary_symptoms": ["burning while passing urine", "urine problem", "passing urine frequently"],
+    "ear_nose_throat": ["ear pain", "sore throat", "blocked nose", "throat pain"],
+    "unwell": ["feel unwell", "not feeling well", "feeling weak", "tabiyat theek nahi"]
+  }
+}

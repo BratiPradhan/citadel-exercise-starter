@@ -1,0 +1,35 @@
+{
+  "version": "2026-09-19.1",
+  "_note": "Illustrative rules for an engineering exercise. Not clinical guidance and not approved for any real use.",
+  "rules": [
+    {
+      "id": "R1",
+      "name": "Possible cardiac event",
+      "all": ["chest_pain"],
+      "any": ["breathlessness", "sweating", "radiating_pain_arm_jaw"]
+    },
+    {
+      "id": "R2",
+      "name": "Possible stroke",
+      "any": ["face_droop", "arm_weakness", "slurred_speech"]
+    },
+    {
+      "id": "R3",
+      "name": "Respiratory emergency",
+      "all": ["breathlessness"],
+      "severity": ["severe"]
+    },
+    {
+      "id": "R5",
+      "name": "Obstetric emergency",
+      "all": ["pregnancy"],
+      "any": ["bleeding", "severe_abdominal_pain"]
+    },
+    {
+      "id": "R10",
+      "name": "Possible haemorrhage",
+      "all": ["sudden_headache"],
+      "severity": ["severe"]
+    }
+  ]
+}
