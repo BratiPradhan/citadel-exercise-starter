@@ -39,7 +39,7 @@ const SEVERITY_KEYWORDS: { value: Severity; words: string[] }[] = [
 ];
 
 function containsWholeWord(text: string, word: string): boolean {
-  return new RegExp(`(?<![\\p{L}\\p{N}])${word}(?![\\p{L}\\p{N}])`, 'u').test(text);
+  return new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${word}(?![\\p{L}\\p{M}\\p{N}])`, 'u').test(text);
 }
 
 export function parseAgeGroup(signal: InboundSignal): AgeGroup | null {
