@@ -4,8 +4,323 @@
   box-sizing: border-box;
 }
 
+:root {
+  --color-bg: #f4f5f7;
+  --color-surface: #ffffff;
+  --color-border: #d9dce1;
+  --color-text: #1f2430;
+  --color-muted: #6b7280;
+  --color-primary: #2563eb;
+  --color-primary-contrast: #ffffff;
+  --color-routed: #15803d;
+  --color-routed-bg: #dcfce7;
+  --color-progress-bg: #e5e7eb;
+  --color-escalated: #b91c1c;
+  --color-escalated-bg: #fee2e2;
+  --color-escalated-border: #ef4444;
+}
+
 body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   line-height: 1.5;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+header h1 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+header nav a {
+  margin-left: 1rem;
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+header nav a:hover {
+  text-decoration: underline;
+}
+
+main {
+  padding: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  border-radius: 6px;
+  padding: 0.5rem 0.9rem;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+input {
+  font: inherit;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 0.5rem 0.7rem;
+}
+
+.empty-hint {
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+/* Status badges */
+
+.status-badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.status-in_progress {
+  background: var(--color-progress-bg);
+  color: var(--color-text);
+}
+
+.status-routed {
+  background: var(--color-routed-bg);
+  color: var(--color-routed);
+}
+
+.status-escalated {
+  background: var(--color-escalated);
+  color: white;
+}
+
+/* Chat bubbles, shared by the simulator and the console's transcript view */
+
+.chat-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.bubble {
+  max-width: 80%;
+  padding: 0.6rem 0.9rem;
+  border-radius: 12px;
+  white-space: pre-wrap;
+}
+
+.bubble p {
+  margin: 0;
+}
+
+.bubble-outbound {
+  align-self: flex-start;
+  background: var(--color-progress-bg);
+  border-bottom-left-radius: 2px;
+}
+
+.bubble-inbound {
+  align-self: flex-end;
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+  border-bottom-right-radius: 2px;
+}
+
+.bubble-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.bubble-buttons button {
+  background: var(--color-surface);
+}
+
+/* Simulator */
+
+.simulator-toolbar {
+  display: flex;
+  align-items: end;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.phone-field {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  gap: 0.25rem;
+}
+
+.phone-frame {
+  max-width: 420px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.phone-header {
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+}
+
+.phone-screen {
+  flex: 1;
+  min-height: 360px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  overflow-y: auto;
+}
+
+.escalated-note {
+  margin: 0;
+  padding: 0.6rem 1rem;
+  background: var(--color-escalated-bg);
+  color: var(--color-escalated);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--color-escalated-border);
+}
+
+.composer {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.composer input {
+  flex: 1;
+}
+
+/* Console */
+
+.console {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.4fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.conversation-list {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.conversation-list th,
+.conversation-list td {
+  text-align: left;
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.9rem;
+}
+
+.conversation-list tbody tr {
+  cursor: pointer;
+}
+
+.conversation-list tbody tr:hover {
+  background: var(--color-bg);
+}
+
+.conversation-list tbody tr[aria-selected='true'] {
+  box-shadow: inset 3px 0 0 var(--color-primary);
+}
+
+/* Escalated rows must stay visually unmistakable through hover and selection, not just at rest —
+ * these need to out-specify the generic `tr:hover` rule above, not just declare a background. */
+.conversation-list tbody tr.row-escalated,
+.conversation-list tbody tr.row-escalated:hover {
+  background: var(--color-escalated-bg);
+  font-weight: 600;
+}
+
+.alert-icon {
+  margin-left: 0.4rem;
+  color: var(--color-escalated);
+}
+
+.conversation-detail {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+.conversation-detail h3 {
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.detail-summary {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.3rem 1rem;
+  font-size: 0.9rem;
+  margin: 1rem 0;
+}
+
+.detail-summary dt {
+  color: var(--color-muted);
+}
+
+.detail-summary dd {
+  margin: 0;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.tag-chip {
+  background: var(--color-progress-bg);
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+  font-size: 0.8rem;
+}
+
+.acknowledge-panel {
+  margin: 1rem 0;
+}
+
+.acknowledged-note {
+  color: var(--color-routed);
+  font-size: 0.9rem;
 }
