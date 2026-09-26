@@ -52,45 +52,47 @@ export function Console() {
 
   return (
     <div className="console">
-      <table className="conversation-list">
-        <thead>
-          <tr>
-            <th>Phone</th>
-            <th>Status</th>
-            <th>Department</th>
-            <th>Updated</th>
-          </tr>
-        </thead>
-        <tbody>
-          {conversations.map((conversation) => (
-            <tr
-              key={conversation.id}
-              className={conversation.status === 'escalated' ? 'row-escalated' : ''}
-              onClick={() => setSelectedId(conversation.id)}
-              aria-selected={conversation.id === selectedId}
-            >
-              <td>{conversation.phone}</td>
-              <td>
-                <StatusBadge status={conversation.status} />
-                {conversation.status === 'escalated' && conversation.acknowledgedAt === null ? (
-                  <span className="alert-icon" title="Needs acknowledgement">
-                    ⚠
-                  </span>
-                ) : null}
-              </td>
-              <td>{conversation.department ?? '—'}</td>
-              <td>{new Date(conversation.updatedAt).toLocaleString()}</td>
-            </tr>
-          ))}
-          {conversations.length === 0 ? (
+      <div className="table-scroll">
+        <table className="conversation-list">
+          <thead>
             <tr>
-              <td colSpan={4} className="empty-hint">
-                No conversations yet.
-              </td>
+              <th>Phone</th>
+              <th>Status</th>
+              <th>Department</th>
+              <th>Updated</th>
             </tr>
-          ) : null}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {conversations.map((conversation) => (
+              <tr
+                key={conversation.id}
+                className={conversation.status === 'escalated' ? 'row-escalated' : ''}
+                onClick={() => setSelectedId(conversation.id)}
+                aria-selected={conversation.id === selectedId}
+              >
+                <td>{conversation.phone}</td>
+                <td>
+                  <StatusBadge status={conversation.status} />
+                  {conversation.status === 'escalated' && conversation.acknowledgedAt === null ? (
+                    <span className="alert-icon" title="Needs acknowledgement">
+                      ⚠
+                    </span>
+                  ) : null}
+                </td>
+                <td>{conversation.department ?? '—'}</td>
+                <td>{new Date(conversation.updatedAt).toLocaleString()}</td>
+              </tr>
+            ))}
+            {conversations.length === 0 ? (
+              <tr>
+                <td colSpan={4} className="empty-hint">
+                  No conversations yet.
+                </td>
+              </tr>
+            ) : null}
+          </tbody>
+        </table>
+      </div>
 
       <div className="conversation-detail">
         {detail === null ? (

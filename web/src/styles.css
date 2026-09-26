@@ -1,9 +1,3 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
 :root {
   --color-bg: #f4f5f7;
   --color-surface: #ffffff;
@@ -22,7 +16,12 @@
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
   line-height: 1.5;
   background: var(--color-bg);
   color: var(--color-text);
@@ -175,6 +174,15 @@ input {
   gap: 0.25rem;
 }
 
+.phone-field input[aria-invalid="true"] {
+  border-color: var(--color-escalated-border);
+}
+
+.field-error {
+  color: var(--color-escalated);
+  font-size: 0.8rem;
+}
+
 .phone-frame {
   max-width: 420px;
   background: var(--color-surface);
@@ -256,7 +264,7 @@ input {
   background: var(--color-bg);
 }
 
-.conversation-list tbody tr[aria-selected='true'] {
+.conversation-list tbody tr[aria-selected="true"] {
   box-shadow: inset 3px 0 0 var(--color-primary);
 }
 
@@ -323,4 +331,55 @@ input {
 .acknowledged-note {
   color: var(--color-routed);
   font-size: 0.9rem;
+}
+
+/* Mobile */
+
+@media (max-width: 1024px) {
+  main {
+    padding: 1rem;
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+  }
+
+  header {
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    padding: 0.75rem 1rem;
+  }
+
+  header nav a:first-child {
+    margin-left: 0;
+  }
+
+  .simulator-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .phone-field {
+    flex: 1 1 100%;
+  }
+
+  .phone-field input {
+    width: 100%;
+  }
+
+  .console {
+    grid-template-columns: 1fr;
+  }
+
+  .conversation-list th,
+  .conversation-list td {
+    padding: 0.5rem 0.6rem;
+    font-size: 0.85rem;
+  }
+
+  /* The "Updated" column is the least useful thing to check at a glance on a phone-width
+   * screen — drop it rather than leave the table looking cut off. */
+  .conversation-list th:last-child,
+  .conversation-list td:last-child {
+    display: none;
+  }
 }
