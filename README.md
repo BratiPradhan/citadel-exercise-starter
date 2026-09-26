@@ -3,6 +3,13 @@
 A hospital chat triage assistant: a webhook-driven backend, a phone-style chat simulator, and a
 front-desk console, sharing one Express + SQLite backend.
 
+## Demo
+
+<p align="center">
+  <video src="https://github.com/user-attachments/assets/cf926d29-63db-4059-83b5-47befde608ae" width="600" autoplay loop muted></video>
+</p>
+
+
 ## Running it
 
 ```bash
@@ -35,3 +42,10 @@ applied idempotently on every start.
 
 See [DESIGN.md](DESIGN.md) for an overview of the project — the key backend, frontend, and
 triage-rule decisions, and a flow chart of how a message moves through the system.
+
+
+
+
+
+
+
